@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% block title %} <title>Sign In | Fusion Fest</title>{% endblock %}
+{% block head %}
+<!-- Google Fonts -->
+<link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600&display=swap"
+    rel="stylesheet">
+{% endblock %}
+{% block css %}
+<style>
+    html {
+        overflow: hidden;
+    }
+
+    /* .box {
+        position: relative;
+        background: linear-gradient(135deg, #060647, #000000);
+        width: 420px;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(50, 39, 39, 0.3);
+        animation: fadeIn 0.8s ease-in-out;
+        text-decoration: none;
+    } */
+    .box {
+        position: relative;
+        margin: 120px auto 0 auto;
+        /* pushes below navbar/logo and centers */
+        width: 420px;
+        padding: 35px;
+        border-radius: 18px;
+        background: linear-gradient(to bottom right, #060647, #000000);
+        box-shadow: 0 0 30px rgba(126, 112, 112, 0.251);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #ffffff;
+        letter-spacing: 1px;
+        font-family: 'Playfair Display', serif;
+        font-size: 30px;
+    }
+
+    input {
+        width: 95%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: #1c1229;
+        font-size: 14px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    input:focus,
+    select:focus {
+        outline: none;
+        box-shadow: 0 0 8px rgba(47, 33, 33, 0.6);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        border: none;
+        background: linear-gradient(135deg, #0072ff, #00c6ff);
+        color: white;
+        transition: transform 0.2s, box-shadow 0.2s;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .register-btn {
+        background: linear-gradient(135deg, #ff512f, #dd2476);
+        color: white;
+        margin-top: 10px;
+    }
+
+    .footer-text {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 13px;
+        color: #f1f1f1;
+        font-family: 'Dancing Script', cursive;
+    }
+
+    .error-box {
+        background-color: rgb(255, 255, 255);
+        border: 1px solid rgba(255, 0, 0, 0.8);
+        color: rgba(255, 0, 0, 0.9);
+        padding: 10px;
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 15px;
+        border-radius: 8px;
+
+        opacity: 1;
+        transition:
+            opacity 1s ease-in-out,
+            background-color 1s ease-in-out,
+            border-color 1s ease-in-out,
+            color 1s ease-in-out;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="box">
+    {% if error %}
+    <div id="error-box" class="error-box">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <h2 style="color: aliceblue;">Sign In</h2>
+
+    <form method="POST" action="/signin">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p style="color: aliceblue;">Don’t have an account? <a href="/signup" style="color:aqua;">Sign Up</a></p>
+    <div class="footer-text">
+        Rajalakshmi Engineering College • Event Portal
+    </div>
+</div>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const box = document.getElementById('error-box');
+        if (!box) return;
+
+        const inputs = document.querySelectorAll('input');
+
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                box.style.display = 'none';
+            });
+        });
+    });
+</script>
+{% endblock %}

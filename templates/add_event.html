@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+
+<head>
+    <title>Add Event</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #060647, #000000);
+            color: white;
+        }
+
+        .page {
+            width: 85%;
+            max-width: 900px;
+            margin: 120px auto;
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 50px;
+            border-radius: 14px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Poppins';
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .submit-btn {
+            margin-top: 25px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .flash-msg {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #06d6a0;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: opacity 0.5s ease;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div id="flash-msg" class="flash-msg">
+        {{ messages[0] }}
+    </div>
+
+    <script>
+        setTimeout(() => {
+            document.getElementById("flash-msg").style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "/admin";
+            }, 500);
+        }, 2000);
+    </script>
+    {% endif %}
+    {% endwith %}
+
+    <div class="page">
+        <div class="form-box">
+
+            <div class="title">Create New Event</div>
+            <div class="sub">Fill the details to add an event to Fusion Fest</div>
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="full">
+                        <label>Event Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+
+                    <div>
+                        <label>Domain</label>
+                        <select name="domain" required>
+                            <option value="technical">Technical</option>
+                            <option value="non_technical">Non Technical</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Venue</label>
+                        <input type="text" name="venue" required>
+                    </div>
+
+                    <div>
+                        <label>Start Date</label>
+                        <input type="datetime-local" name="start_date" required>
+                    </div>
+
+                    <div>
+                        <label>End Date</label>
+                        <input type="datetime-local" name="end_date" required>
+                    </div>
+
+                    <div>
+                        <label>Duration</label>
+                        <input type="text" name="duration" placeholder="e.g. 2 Hours" required>
+                    </div>
+
+                    <div>
+                        <label>Team Size</label>
+                        <input type="number" name="team_size" required>
+                    </div>
+
+                    <div class="full">
+                        <label>Description & Rules</label>
+                        <textarea name="details" required></textarea>
+                    </div>
+
+                </div>
+
+                <button class="submit-btn">Create Event</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

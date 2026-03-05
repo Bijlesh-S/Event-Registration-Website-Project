@@ -1,0 +1,311 @@
+{% extends 'base.html'%}
+{% block css %}
+<style>
+    .page {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 60px 8%;
+        max-width: 1500px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 50px;
+        font-size: 42px;
+        letter-spacing: 1px;
+    }
+
+    /* ---------- GRID ---------- */
+    .events-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+    }
+
+    /* ---------- CARD ---------- */
+    .event-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 25px;
+        cursor: pointer;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 240px;
+    }
+
+    .event-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 55px rgba(0, 0, 0, 0.5);
+    }
+
+    .event-card h3 {
+        margin: 0;
+        font-size: 24px;
+        color: #00c6ff;
+    }
+
+    .event-date {
+        font-size: 14px;
+        opacity: 0.8;
+        margin: 10px 0;
+    }
+
+    .event-desc {
+        font-size: 15px;
+        opacity: 0.9;
+        line-height: 1.5;
+
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        /* show only 3 lines */
+        -webkit-box-orient: vertical;
+    }
+
+    /* ---------- MODAL ---------- */
+    /* ---------- MODAL ---------- */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease;
+        z-index: 1000;
+    }
+
+    .modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+
+    .modal-card {
+        background: linear-gradient(135deg, #000000, #060647);
+        color: white;
+        width: 92%;
+        max-width: 520px;
+        border-radius: 20px;
+        padding: 35px;
+        position: relative;
+        max-height: 85vh;
+        overflow-y: auto;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        animation: popUp 0.25s ease;
+    }
+
+
+    @keyframes popUp {
+        from {
+            transform: scale(0.8);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 18px;
+        font-size: 24px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .modal-card h2 {
+        margin-top: 0;
+        font-size: 28px;
+        color: #fefeff;
+
+    }
+
+    .modal-card::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Edge, Brave, Safari */
+    }
+
+    .modal-info {
+        margin: 12px 0;
+        font-size: 15px;
+        color: #f4f4f4;
+    }
+
+    .register-btn {
+        width: 100%;
+        padding: 14px;
+        margin-top: 18px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #0072ff, #00c6ff);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    #modalDesc {
+        white-space: pre-line;
+        line-height: 1.7;
+        color: #ffffff;
+    }
+
+    /* ---------- CARD ENTRANCE ANIMATION ---------- */
+    .event-card {
+        background: linear-gradient(135deg, #000000, #060647);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        padding: 25px;
+        cursor: pointer;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 240px;
+    }
+
+
+    .event-card:nth-child(1) {
+        animation-delay: 0.05s;
+    }
+
+    .event-card:nth-child(2) {
+        animation-delay: 0.1s;
+    }
+
+    .event-card:nth-child(3) {
+        animation-delay: 0.15s;
+    }
+
+    .event-card:nth-child(4) {
+        animation-delay: 0.2s;
+    }
+
+    @keyframes cardFade {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* ---------- HOVER HINT ---------- */
+    .event-card::after {
+        content: "Click to view details";
+        font-size: 12px;
+        opacity: 0;
+        margin-top: 10px;
+        transition: opacity 0.3s ease;
+        color: #cdefff;
+    }
+
+    .event-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 25px rgba(0, 198, 255, 0.6);
+    }
+
+
+    /* ---------- DATE STYLE ---------- */
+    .event-date {
+        font-size: 13px;
+        color: #bde7ff;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page">
+    <h1>Upcoming Events</h1>
+
+    <div class="events-wrapper">
+        {% for e in events %}
+        <div class="event-card" onclick="openEvent({{ loop.index0 }})">
+            <h3>{{ e[1] }}</h3>
+            <div class="event-date">
+                {{ e[4] }} to {{ e[5] }}
+            </div>
+            <div class="event-desc">
+                {{ e[2][:120] }}...
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="eventModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="close-btn" onclick="closeModal()">×</span>
+        <h2 id="modalTitle"></h2>
+
+        <div id="modalDesc" class="modal-info"></div>
+
+        <div id="modalDetails" class="modal-info"></div>
+
+        <a id="registerLink">
+            <button class="register-btn">Register for Event</button>
+        </a>
+    </div>
+</div>
+<script>
+    const events = {{ events| tojson }};
+    let modal;
+    document.addEventListener("DOMContentLoaded", () => {
+        modal = document.getElementById("eventModal");
+    });
+
+    function openEvent(i) {
+        const e = events[i];
+
+        document.getElementById("modalTitle").innerText = e[1];
+        document.getElementById("modalDesc").innerText = e[2];
+
+        document.getElementById("modalDetails").innerHTML = `
+        <b>Venue:</b> ${e[3]} <br>
+        <b>Start:</b> ${e[4]} <br>
+        <b>End:</b> ${e[5]} <br>
+        <b>Duration:</b> ${e[6]} <br>
+        <b>Team Size:</b> ${e[7]}
+    `;
+
+        document.getElementById("registerLink").href = `/register?event_id=${e[0]}`;
+
+        modal.classList.add("show");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        modal.classList.remove("show");
+        document.body.style.overflow = "auto";
+    }
+
+    /* Click outside modal to close */
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    /* ESC key to close */
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            closeModal();
+        }
+    });
+</script>
+{% endblock %}

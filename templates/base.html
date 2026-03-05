@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    {% block head %}{% endblock %}
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <title>{% block title %}Fusion Fest REC{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(to bottom right, #060647, #000000);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        /* NAV BAR */
+        .nav-bar {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+
+        }
+
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            border: 2px solid white;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .nav-bar a:hover {
+            background-color: white;
+            color: black;
+        }
+
+        .nav-bar a.active {
+
+            background: white;
+            color: #060647;
+        }
+
+        .page-content {
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        body.fade-in .page-content {
+            opacity: 0;
+        }
+
+        .logo {
+            position: fixed;
+            top: 25px;
+            left: 40px;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .logo img {
+            height: 55px;
+            width: auto;
+        }
+
+        .flash-container {
+            position: fixed;
+            top: 90px;
+            right: 40px;
+            z-index: 9999;
+        }
+
+        .flash {
+            padding: 12px 18px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            color: white;
+            background: #ff4d4d;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            animation: fadeSlide 0.4s ease;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cert-btn {
+            border-color: #00c6ff;
+        }
+
+        .cert-btn:hover {
+            background: #00c6ff;
+            color: black;
+        }
+    </style>
+    {% block css %}{% endblock %}
+</head>
+
+<body>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='rec_logo.png') }}" alt="REC Logo">
+    </div>
+
+    <div class="nav-bar">
+
+        <a href="/" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+        <a href="/about" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a>
+        <a href="/domains" class="{% if request.endpoint == 'domain' %}active{% endif %}">Domains</a>
+        {% if session.get('user_id') %}
+        <a href="/profile" class="{% if request.endpoint == 'profile' %}active{% endif %}">Profile</a>
+        <a href="/certificate" class="cert-btn">Certificate</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+        <a href="/signin" class="{% if request.endpoint=='signin' %}active{% endif %}">Login</a>
+        <a href="/signup" class="{% if request.endpoint=='signup' %}active{% endif %}">Signup</a>
+        {% endif %}
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    </div>
+    <div class="page-content">
+        {% block content %}{% endblock %}
+    </div>
+
+
+    <script>
+        document.body.classList.add("fade-in");
+
+        window.addEventListener("load", function () {
+            document.body.classList.remove("fade-in");
+        });
+    </script>
+
+</body>
+
+</html>

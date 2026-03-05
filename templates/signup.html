@@ -1,0 +1,182 @@
+{% extends 'base.html'%}
+{% block title %}<title>Sign Up | Fusion Fest</title>{% endblock %}
+
+{% block head %}
+<link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600&display=swap"
+    rel="stylesheet">
+{% endblock %}
+{% block css %}
+<style>
+    html{
+        overflow:hidden;
+    }
+    .container {
+        position: relative;
+        margin: 120px auto 0 auto;
+        /* pushes below navbar/logo and centers */
+        width: 420px;
+        padding: 35px;
+        border-radius: 18px;
+        background: linear-gradient(to bottom right, #060647, #000000);
+        box-shadow: 0 0 30px rgba(126, 112, 112, 0.251);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #ffffff;
+        letter-spacing: 1px;
+        font-family: 'Playfair Display', serif;
+        font-size: 30px;
+    }
+
+    label {
+        font-weight: 500;
+        margin-bottom: 6px;
+        display: block;
+        color: #ffffff;
+        font-size: 14px;
+    }
+
+    input,
+    select {
+        width: 95%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: none;
+        font-size: 14px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: none;
+        font-size: 14px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    input:focus,
+    select:focus {
+        outline: none;
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        border: none;
+        background: linear-gradient(135deg, #0072ff, #00c6ff);
+        color: white;
+        transition: transform 0.2s, box-shadow 0.2s;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .register-btn {
+        background: linear-gradient(135deg, #0072ff, #00c6ff);
+        color: white;
+        margin-top: 10px;
+    }
+
+    hr {
+        margin: 25px 0;
+        border: none;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.4);
+    }
+
+    .certificate-btn {
+        background: linear-gradient(135deg, #0072ff, #00c6ff);
+        color: white;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    .footer-text {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 13px;
+        color: #f1f1f1;
+        font-family: 'Dancing Script', cursive;
+    }
+
+    .back-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .back-btn a {
+        color: white;
+        text-decoration: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2 style="color:aliceblue">Sign Up</h2>
+    <div class="back-btn">
+        <a href="/">← Return to home</a>
+    </div>
+    <form method="POST" action="/">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p style="color:aliceblue">Already have an account? <a href="/signin" style="color:aqua">Sign In</a></p>
+    <div class="footer-text">
+        Rajalakshmi Engineering College • Event Portal
+    </div>
+</div>
+{% endblock %}

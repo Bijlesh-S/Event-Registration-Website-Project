@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% block head %}
+<title>Events | REC</title>
+{% endblock %}
+{% block css %}
+<style>
+    .page {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 40px 10%;
+    }
+
+    h1 {
+        text-align: center;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .nav-bar {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .nav-bar a {
+        color: white;
+        text-decoration: none;
+        border: 2px solid white;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .nav-bar a:hover {
+        background: white;
+        color: #240b36;
+    }
+
+    /* Optional: highlight logout */
+    .logout-btn {
+        border-color: #ffb3b3;
+    }
+
+    .logout-btn:hover {
+        background: #ff4d4d;
+        color: white;
+    }
+
+    .events-wrapper {
+        width: 100%;
+        max-width: 1000px;
+        /* prevents ultra-wide stretching */
+        margin: 0 auto;
+
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+        gap: 100px;
+        justify-content: space-between;
+        /* KEY LINE */
+        row-gap: 60px;
+    }
+
+    .event-card {
+        background: rgba(255, 255, 255, 0.88);
+        border-radius: 18px;
+        padding: 22px;
+
+        height: 260px;
+        width: 360px;
+        max-width: 360px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+
+        display: flex;
+        flex-direction: column;
+        /* ✅ KEY FIX */
+        justify-content: space-between;
+        /* vertical spacing */
+
+        justify-self: center;
+    }
+
+    .event-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .event-card h3 {
+        margin: 0;
+        font-size: 25px;
+        color: #240b36;
+    }
+
+    .event-date {
+        font-size: 18px;
+        color: #555;
+    }
+
+    .event-desc {
+        font-size: 16px;
+        color: #333;
+        line-height: 1.4;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .modal-card {
+        background: white;
+        width: 90%;
+        max-width: 480px;
+        padding: 30px;
+        border-radius: 18px;
+        position: relative;
+        animation: popUp 0.3s ease-out;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .modal-card::-webkit-scrollbar {
+        height: 10px;
+        width: 4px;
+    }
+
+    @keyframes popUp {
+        from {
+            transform: scale(0.85);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 12px;
+        right: 15px;
+        font-size: 24px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .modal-card h2 {
+        margin-top: 0;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .modal-card ul {
+        padding-left: 18px;
+    }
+
+    .register-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #0072ff, #00c6ff);
+        border: none;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 15px;
+        font-weight: 600;
+    }
+
+    #modalDesc {
+        white-space: pre-line;
+        font-size: 20px;
+        line-height: 1.7;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page">
+    <h1>Upcoming Events</h1>
+
+    <div class="events-wrapper">
+        {% for e in events %}
+        <div class="event-card" onclick="openEvent({{ loop.index0 }})">
+            <h3>{{ e[1] }}</h3>
+            <div class="event-date">
+                {{ e[4] }} to {{ e[5] }}
+            </div>
+            <div class="event-desc">
+                {{ e[2][:120] }}...
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="eventModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="close-btn" onclick="closeModal()">×</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <ul id="modalList"></ul>
+
+        <a id="registerLink">
+            <button class="register-btn">Register</button>
+        </a>
+    </div>
+</div>
+<script>
+    const events = JSON.parse('{{ events|tojson|safe }}');
+    function openEvent(i) {
+        const e = events[i];
+
+        document.getElementById("modalTitle").innerText = e[1];
+        document.getElementById("modalDesc").innerText = e[2];
+
+        const list = document.getElementById("modalList");
+        list.innerHTML = "";
+
+        list.innerHTML += `<li><b>Venue:</b> ${e[3]}</li>`;
+        list.innerHTML += `<li><b>Start:</b> ${e[4]}</li>`;
+        list.innerHTML += `<li><b>End:</b> ${e[5]}</li>`;
+        list.innerHTML += `<li><b>Duration:</b> ${e[6]}</li>`;
+        list.innerHTML += `<li><b>Team Size:</b> ${e[7]}</li>`;
+
+        document.getElementById("registerLink").href = `/register?event_id=${e[0]}`;
+
+        document.getElementById("eventModal").style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+
+
+    function closeModal() {
+        document.getElementById("eventModal").style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+</script>
+{% endblock %}

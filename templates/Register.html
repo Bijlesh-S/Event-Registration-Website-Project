@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration - REC</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #000000, #060647);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            background: linear-gradient(135deg, #060647, #000000);
+            width: 420px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ffffff;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+        }
+
+        h2 {
+            text-align: left;
+            margin-bottom: 25px;
+            color: #ffffff;
+            letter-spacing: 1px;
+            /* font-family: 'Playfair Display', serif;
+            font-size: 30px; */
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 6px;
+            display: block;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+
+        input:focus,
+        select:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            color: white;
+            margin-top: 10px;
+        }
+
+        hr {
+            margin: 25px 0;
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .certificate-btn {
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #f1f1f1;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .back {
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: aliceblue;
+            font-weight: 600;
+            border: 2px solid #355C7D;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .back a:hover {
+            background: #355C7D;
+            color: white;
+        }
+
+        /* smooth exit */
+        .page-exit {
+            animation: pageFadeOut 0.25s ease forwards;
+        }
+
+        @keyframes pageFadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .back button {
+            width: auto;
+            /* ⭐ prevents stretching */
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            background: transparent;
+            border: 2px solid #355C7D;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Event Registration</h1>
+        <form method="POST" action="/registered">
+            <h2>{{ event_name }}</h2>
+            <input type="hidden" name="event_id" value="{{ event_id }}">
+
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" pattern="[0-9]{10}" placeholder="Enter your phone number" required>
+
+            <label>Email ID</label>
+            <input type="email" name="email" placeholder="Enter your email address" required>
+
+            <label>College Name</label>
+            <input type="text" name="college" placeholder="Enter your college name" required>
+
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+
+        <hr>
+        <div class="back">
+            <button type="button" class="primary-btn" onclick="smoothBack()">← Back</button>
+        </div>
+        <div class="footer-text">
+            Rajalakshmi Engineering College • Event Portal
+        </div>
+    </div>
+    <script>
+        function smoothBack() {
+            document.body.classList.add("page-exit");
+
+            setTimeout(() => {
+                history.back();
+            }, 250); // match animation duration
+        }
+    </script>
+</body>
+
+</html>

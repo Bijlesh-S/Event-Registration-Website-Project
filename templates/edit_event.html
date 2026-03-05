@@ -1,0 +1,40 @@
+<html>
+
+<body>
+    <h2>Edit Event</h2>
+
+    <form method="POST">
+
+        Event Name:<br>
+        <input type="text" name="name" value="{{ event[1] }}"><br><br>
+
+        Domain:<br>
+        <select name="domain">
+            <option value="technical" {% if event[8]=='technical' %}selected{% endif %}>Technical</option>
+            <option value="non-technical" {% if event[8]=='non-technical' %}selected{% endif %}>Non-Technical</option>
+        </select><br><br>
+
+        Details:<br>
+        <textarea name="details">{{ event[2] }}</textarea><br><br>
+
+        Venue:<br>
+        <input type="text" name="venue" value="{{ event[3] }}"><br><br>
+
+        Start Date:<br>
+        <input type="datetime-local" name="start_date" value="{{ event[4] }}"><br><br>
+
+        End Date:<br>
+        <input type="datetime-local" name="end_date" value="{{ event[5] }}"><br><br>
+
+        Duration:<br>
+        <input type="text" name="duration" value="{{ event[6] }}"><br><br>
+
+        Team Size:<br>
+        <input type="number" name="team_size" value="{{ event[7] }}"><br><br>
+
+        <button type="submit">Update Event</button>
+
+    </form>
+</body>
+
+</html>

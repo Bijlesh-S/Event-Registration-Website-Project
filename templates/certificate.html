@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Download Certificate</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #060647, #000000);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            background: linear-gradient(135deg, #000000, #060647);
+            width: 380px;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+        }
+
+        label {
+            color: #ffffff;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 114, 255, 0.4);
+        }
+
+        .footer-text {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #f1f1f1;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .back {
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: aliceblue;
+            font-weight: 600;
+            border: 2px solid #355C7D;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .back a:hover {
+            background: #355C7D;
+            color: white;
+        }
+
+        /* smooth exit */
+        .page-exit {
+            animation: pageFadeOut 0.25s ease forwards;
+        }
+
+        @keyframes pageFadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .back button {
+            width: auto;
+            /* ⭐ prevents stretching */
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            background: transparent;
+            border: 2px solid #355C7D;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Download Certificate</h2>
+
+        <form method="POST">
+            <label>Registered Email</label>
+            <input type="email" name="email" placeholder="Enter your registered email" required>
+            <button type="submit">Download</button>
+        </form>
+        <div class="back">
+            <button type="button" class="primary-btn" onclick="smoothBack()">← Back</button>
+        </div>
+        <div class="footer-text">
+            Rajalakshmi Engineering College • Certificate Portal
+        </div>
+    </div>
+    <script>
+        function smoothBack() {
+            document.body.classList.add("page-exit");
+
+            setTimeout(() => {
+                history.back();
+            }, 250); // match animation duration
+        }
+    </script>
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,541 @@
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Admin | Fusion Fest</title>
+    <style>
+        /* ===== BASE ===== */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #060647, #000000);
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* ===== MENU BUTTON ===== */
+        .menu-btn {
+            position: fixed;
+            top: 30px;
+            left: 40px;
+            z-index: 20;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            background: white;
+            color: #060647;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 260px;
+            height: 100vh;
+            background: #060647;
+            padding: 3;
+            /* ⭐ important */
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s ease;
+            z-index: 30;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .side-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 14px 18px;
+            border-radius: 10px;
+            transition: 0.25s;
+        }
+
+        .side-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+            display: block;
+        }
+
+        .side-item:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(6px);
+        }
+
+        /* ===== SIDEBAR FOOTER ===== */
+        .side-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            position: sticky;
+            bottom: 0;
+            background: #060647;
+        }
+
+        .logout-link {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            background: #ff4d4d;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .logout-link:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ===== CLOSE BUTTON ===== */
+        .close-btn {
+            align-self: flex-end;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* ===== OVERLAY ===== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 25;
+        }
+
+        /* ===== CONTENT ===== */
+        .admin-content {
+            width: 85%;
+            max-width: 1200px;
+            margin: 120px auto;
+        }
+
+        /* ===== SECTION ===== */
+        .section-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            padding: 25px 35px;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .section-sub {
+            font-size: 15px;
+            opacity: 0.85;
+            margin-bottom: 25px;
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 15px;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        /* ===== ADD BUTTON ===== */
+        .add-btn {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ===== TABLE ===== */
+        .event-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.95);
+            color: #240b36;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+            display: block;
+            overflow-x: auto;
+        }
+
+        .event-table th {
+            background: #240b36;
+            color: white;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .event-table td {
+            padding: 14px;
+            text-align: center;
+        }
+
+        .event-table tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 4px;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #463dea;
+            color: #ffffff;
+        }
+
+        .delete-btn {
+            background: #ff0000;
+            color: white;
+        }
+
+        .reg-btn {
+            background: #06d6a0;
+            color: white;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: white;
+            color: #240b36;
+            padding: 30px;
+            border-radius: 14px;
+            width: 350px;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .modal-text {
+            margin-bottom: 20px;
+        }
+
+        .modal-actions button {
+            margin: 0 8px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .confirm-btn {
+            background: #06d6a0;
+            color: white;
+        }
+
+        /* ===== SEARCH ===== */
+        .search-box {
+            width: 300px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* ===== SUCCESS MESSAGE ===== */
+        .success-msg {
+            background: #06d6a0;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .admin-content {
+                width: 92%;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-btn {
+                left: 20px;
+                top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="menu-btn" onclick="openSidebar()">☰Menu</button>
+    <div id="sidebar" class="sidebar">
+
+        <div class="sidebar-top">
+            <button class="close-btn" onclick="closeSidebar()">✕</button>
+
+            <div class="side-item">
+                <a href="/admin?view=dashboard">Dashboard</a>
+            </div>
+
+            <div class="side-item">
+                <a href="/admin?view=events">Manage Events</a>
+            </div>
+
+            <div class="side-item">
+                <a href="/admin?view=users">Users</a>
+            </div>
+        </div>
+
+        <div class="side-footer">
+            <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+        </div>
+
+    </div>
+
+    </div>
+
+    <div class="admin-content">
+
+        {% if view == 'dashboard' %}
+
+        <div class="section-box">
+            <div class="section-title">Admin Dashboard</div>
+            <div class="section-sub">Live overview of Fusion Fest</div>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.users }}</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.events }}</div>
+                <div class="stat-label">Total Events</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.registrations }}</div>
+                <div class="stat-label">Registrations</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.organizers }}</div>
+                <div class="stat-label">Organizers</div>
+            </div>
+
+        </div>
+
+
+        {% elif view == 'events' %}
+
+        <div class="section-title">Manage Events</div>
+        <div class="section-sub">Create, edit, delete and monitor event registrations</div>
+
+        <a href="/admin/add_event" class="add-btn">+ Add Event</a>
+        {% if request.args.get('created') %}
+        <div class="success-msg">
+            ✅ Event created successfully!
+        </div>
+        {% endif %}
+
+        <table class="event-table">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Domain</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for e in events %}
+            <tr>
+                <td>{{ e[0] }}</td>
+                <td>{{ e[1] }}</td>
+                <td>{{ e[2] }}</td>
+                <td>
+                    <a href="/admin/edit_event/{{ e[0] }}" class="action-btn edit-btn">Edit</a>
+                    <a href="/admin/delete_event/{{ e[0] }}" class="action-btn delete-btn">Delete</a>
+                    <a href="/admin/registrations/{{ e[0] }}" class="action-btn reg-btn">Registrations</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% elif view == 'users' %}
+
+        <div class="section-title">Users Management</div>
+        <div class="section-sub">All registered users in the system</div>
+        <input type="text" id="userSearch" placeholder="Search by name, email or phone..." class="search-box"
+            onkeyup="filterUsers()">
+
+        <table class="event-table">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>Action</th>
+            </tr>
+
+            {% for u in users %}
+            <tr>
+                <td>{{ u[0] }}</td>
+                <td>{{ u[1] }}</td>
+                <td>{{ u[2] }}</td>
+                <td>{{ u[3] }}</td>
+                <td>{{ u[4] }}</td>
+                <td>
+                    {% if u[4] == 'user' %}
+                    <button class="action-btn edit-btn" onclick="confirmOrganizer({{ u[0] }}, '{{ u[1] }}')">
+                        Make Organizer
+                    </button>
+
+                    {% elif u[4] == 'organizer' %}
+                    <button class="action-btn delete-btn" onclick="confirmRemove({{ u[0] }}, '{{ u[1] }}')">
+                        Remove Organizer
+                    </button>
+                    {% else %}
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% endfor %}
+        </table>
+
+
+        {% endif %}
+
+    </div>
+
+
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-title">Confirm Action</div>
+            <div class="modal-text" id="modalText"></div>
+
+            <div class="modal-actions">
+                <button onclick="closeModal()">Cancel</button>
+                <a id="confirmLink">
+                    <button class="confirm-btn">Yes, Proceed</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openSidebar() {
+            document.getElementById("sidebar").style.right = '0';
+            document.getElementById("overlay").style.display = 'block';
+        }
+        function closeSidebar() {
+            document.getElementById("sidebar").style.right = '-300px';
+            document.getElementById("overlay").style.display = 'none';
+        }
+        function confirmOrganizer(id, name) {
+            document.getElementById("modalText").innerText =
+                `Are you sure you want to make ${name} an Organizer?`;
+
+            document.getElementById("confirmLink").href =
+                `/admin/make_organizer/${id}`;
+
+            document.getElementById("confirmModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("confirmModal").style.display = "none";
+        }
+        function confirmRemove(id, name) {
+            document.getElementById("modalText").innerText =
+                `Are you sure you want to remove Organizer access from ${name}?`;
+
+            document.getElementById("confirmLink").href =
+                `/admin/remove_organizer/${id}`;
+
+            document.getElementById("confirmModal").style.display = "flex";
+        }
+        function filterUsers() {
+            const input = document.getElementById("userSearch").value.toLowerCase();
+            const rows = document.querySelectorAll(".event-table tr");
+
+            rows.forEach((row, index) => {
+                if (index === 0) return; // skip header
+
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(input) ? "" : "none";
+            });
+        }
+
+
+
+    </script>
+</body>
+
+</html>
